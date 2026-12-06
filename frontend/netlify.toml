@@ -10,26 +10,9 @@
   NODE_VERSION = "20"
 
 # Serverless order store (Netlify Blobs) so tracking works across browsers/devices.
+# API + SPA redirects live in public/_redirects (that file takes precedence).
 [functions]
   directory = "netlify/functions"
-
-[[redirects]]
-  from = "/api/orders/track"
-  to = "/.netlify/functions/orders"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/orders"
-  to = "/.netlify/functions/orders"
-  status = 200
-  force = true
-
-# SPA fallback so React Router deep links work on refresh.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
 
 [[headers]]
   for = "/*"

@@ -170,7 +170,7 @@ export const handler = async (event) => {
     return {
       statusCode: 500,
       headers: { 'Content-Type': 'text/plain', ...CORS },
-      body: 'order service unavailable',
+      body: 'order service unavailable: ' + (error && error.message ? error.message : String(error)),
     };
   }
 };
