@@ -45,3 +45,5 @@ export const formatDateTime = (value) => {
 };
 
 export const cn = (...classes) => classes.filter(Boolean).join(' ');
+
+export const asArray = (value) => (Array.isArray(value) ? value : []);

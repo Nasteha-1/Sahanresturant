@@ -5,7 +5,7 @@ import { orderApi } from '../../services';
 import { useToast } from '../../context/ToastContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useDebounce } from '../../hooks/useDebounce';
-import { formatCurrency, formatDateTime, cn } from '../../utils/format';
+import { formatCurrency, formatDateTime, cn, asArray } from '../../utils/format';
 import { ORDER_STATUSES, STATUS_META } from '../../utils/constants';
 import StatusBadge from '../../components/StatusBadge';
 import { PageLoader } from '../../components/Spinner';
@@ -31,7 +31,7 @@ const AdminOrders = () => {
       .list(params)
       .then((res) => {
         if (!active) return;
-        setOrders(res.data.data);
+        setOrders(asArray(res.data?.data));
         setMeta(res.data.meta);
       })
       .catch(() => {

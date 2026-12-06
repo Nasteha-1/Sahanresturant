@@ -4,7 +4,7 @@ import { customerApi } from '../../services';
 import { useToast } from '../../context/ToastContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useDebounce } from '../../hooks/useDebounce';
-import { formatCurrency, formatDate } from '../../utils/format';
+import { formatCurrency, formatDate, asArray } from '../../utils/format';
 import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
 import { PageLoader } from '../../components/Spinner';
@@ -27,7 +27,7 @@ const AdminCustomers = () => {
     customerApi
       .list(params)
       .then((res) => {
-        if (active) setCustomers(res.data.data);
+        if (active) setCustomers(asArray(res.data?.data));
       })
       .catch(() => {
         if (active) toastError('Unable to load customers');

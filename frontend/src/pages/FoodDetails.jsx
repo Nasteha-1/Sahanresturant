@@ -13,7 +13,7 @@ import {
 import { foodApi } from '../services';
 import { useCart } from '../context/CartContext';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { formatCurrency, resolveImageUrl, cn } from '../utils/format';
+import { formatCurrency, resolveImageUrl, cn, asArray } from '../utils/format';
 import FoodCard from '../components/FoodCard';
 import { PageLoader } from '../components/Spinner';
 
@@ -36,13 +36,17 @@ const FoodDetails = () => {
     foodApi
       .get(id)
       .then(async (res) => {
-        const data = res.data.data;
+        const data = res.data?.data;
         if (!active) return;
+        if (!data) {
+          setError('This dish could not be found. It may have been removed from the menu.');
+          return;
+        }
         setFood(data);
         try {
           const relatedRes = await foodApi.list({ category: data.category?.slug, limit: 4 });
           if (active) {
-            setRelated(relatedRes.data.data.filter((item) => item.id !== data.id).slice(0, 3));
+            setRelated(asArray(relatedRes.data?.data).filter((item) => item.id !== data.id).slice(0, 3));
           }
         } catch {
           /* related is optional */

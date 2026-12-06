@@ -7,7 +7,7 @@ import SectionHeading from '../components/SectionHeading';
 import { foodApi, categoryApi } from '../services';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useDebounce } from '../hooks/useDebounce';
-import { cn } from '../utils/format';
+import { cn, asArray } from '../utils/format';
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
@@ -33,7 +33,7 @@ const Menu = () => {
     categoryApi
       .list()
       .then((res) => {
-        if (active) setCategories(res.data.data);
+        if (active) setCategories(asArray(res.data?.data));
       })
       .catch(() => {});
     return () => {
@@ -52,7 +52,7 @@ const Menu = () => {
     foodApi
       .list(params)
       .then((res) => {
-        if (active) setFoods(res.data.data);
+        if (active) setFoods(asArray(res.data?.data));
       })
       .catch(() => {
         if (active) setError('We could not load the menu. Please check your connection and try again.');

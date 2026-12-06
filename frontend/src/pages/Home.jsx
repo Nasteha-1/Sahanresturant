@@ -17,7 +17,7 @@ import FoodCard from '../components/FoodCard';
 import { foodApi, categoryApi } from '../services';
 import { useSettings } from '../context/SettingsContext';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { resolveImageUrl } from '../utils/format';
+import { resolveImageUrl, asArray } from '../utils/format';
 
 const Stars = ({ count = 5 }) => (
   <div className="flex items-center gap-1 text-gold-400">
@@ -65,8 +65,8 @@ const Home = () => {
           categoryApi.list(),
         ]);
         if (!active) return;
-        setFeatured(foodsRes.data.data);
-        setCategories(categoriesRes.data.data);
+        setFeatured(asArray(foodsRes.data?.data));
+        setCategories(asArray(categoriesRes.data?.data));
       } catch {
         if (active) setError('Unable to load the menu right now. Please try again shortly.');
       } finally {

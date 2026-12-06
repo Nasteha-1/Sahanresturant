@@ -14,7 +14,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { orderApi } from '../services';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { formatCurrency, formatDate } from '../utils/format';
+import { formatCurrency, formatDate, asArray } from '../utils/format';
 import StatusBadge from '../components/StatusBadge';
 import { PageLoader } from '../components/Spinner';
 import EmptyState from '../components/EmptyState';
@@ -32,7 +32,7 @@ const Account = () => {
     orderApi
       .myOrders()
       .then((res) => {
-        if (active) setOrders(res.data.data);
+        if (active) setOrders(asArray(res.data?.data));
       })
       .catch(() => {})
       .finally(() => {

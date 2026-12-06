@@ -3,7 +3,7 @@ import { FiMail, FiPhone, FiCheck, FiMessageSquare, FiRefreshCw } from 'react-ic
 import { contactApi } from '../../services';
 import { useToast } from '../../context/ToastContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
-import { formatDateTime } from '../../utils/format';
+import { formatDateTime, asArray } from '../../utils/format';
 import { PageLoader } from '../../components/Spinner';
 
 const AdminMessages = () => {
@@ -16,7 +16,7 @@ const AdminMessages = () => {
     setLoading(true);
     try {
       const { data } = await contactApi.list();
-      setMessages(data.data);
+      setMessages(asArray(data.data));
     } catch {
       toastError('Unable to load messages');
     } finally {

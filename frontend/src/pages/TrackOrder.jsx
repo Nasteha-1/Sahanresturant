@@ -66,7 +66,12 @@ const TrackOrder = () => {
         orderNumber: values.orderNumber.trim(),
         phone: values.phone.trim(),
       });
-      setOrder(data.data);
+      const found = data?.data;
+      setOrder(
+        found
+          ? { ...found, items: Array.isArray(found.items) ? found.items : [] }
+          : null
+      );
     } catch (err) {
       setError(extractError(err));
     } finally {

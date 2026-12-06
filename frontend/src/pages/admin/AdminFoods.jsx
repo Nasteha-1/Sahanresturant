@@ -14,7 +14,7 @@ import { foodApi, categoryApi, uploadApi } from '../../services';
 import { extractError } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
-import { formatCurrency, resolveImageUrl, cn } from '../../utils/format';
+import { formatCurrency, resolveImageUrl, cn, asArray } from '../../utils/format';
 
 const EMPTY_FORM = {
   name: '',
@@ -47,8 +47,8 @@ const AdminFoods = () => {
         foodApi.list({ limit: 100 }),
         categoryApi.list(),
       ]);
-      setFoods(foodsRes.data.data);
-      setCategories(categoriesRes.data.data);
+      setFoods(asArray(foodsRes.data?.data));
+      setCategories(asArray(categoriesRes.data?.data));
     } catch {
       toastError('Unable to load food items');
     } finally {

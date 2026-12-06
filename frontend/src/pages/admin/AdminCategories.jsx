@@ -6,7 +6,7 @@ import { categoryApi } from '../../services';
 import { extractError } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { usePageTitle } from '../../hooks/usePageTitle';
-import { resolveImageUrl } from '../../utils/format';
+import { resolveImageUrl, asArray } from '../../utils/format';
 
 const EMPTY = { name: '', description: '', imageUrl: '', sortOrder: 0 };
 
@@ -24,7 +24,7 @@ const AdminCategories = () => {
   const load = async () => {
     try {
       const { data } = await categoryApi.list();
-      setCategories(data.data);
+      setCategories(asArray(data.data));
     } catch {
       toastError('Unable to load categories');
     } finally {
