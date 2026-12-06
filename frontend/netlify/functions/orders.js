@@ -110,7 +110,7 @@ export const handler = async (event) => {
     // Legacy (Lambda-compatible) functions must hydrate the Blobs context from
     // the invocation event before creating a store.
     connectLambda(event);
-    const store = getStore({ name: STORE_NAME, consistency: 'strong' });
+    const store = getStore({ name: STORE_NAME });
 
     if (event.httpMethod === 'POST' || event.httpMethod === 'PUT') {
       let payload;
