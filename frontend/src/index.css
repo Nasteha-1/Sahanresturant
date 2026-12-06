@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-charcoal-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-forest-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply outline-none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-forest-800/30;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-forest-800/50;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest-800 text-cream-50 shadow-soft hover:-translate-y-0.5 hover:bg-forest-900 hover:shadow-card;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-500 text-forest-950 shadow-gold hover:-translate-y-0.5 hover:bg-gold-400;
+  }
+
+  .btn-outline {
+    @apply btn border border-forest-800/25 bg-transparent text-forest-800 hover:-translate-y-0.5 hover:border-forest-800 hover:bg-forest-800 hover:text-cream-50;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-forest-800 hover:bg-forest-800/10;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .card {
+    @apply rounded-3xl border border-forest-900/5 bg-white shadow-soft;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-charcoal-700;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-forest-900/15 bg-white px-4 py-3 text-sm text-charcoal-900 shadow-sm transition placeholder:text-charcoal-400 focus:border-gold-400 focus:ring-2 focus:ring-gold-300/50;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold-600;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-tight text-forest-900 sm:text-4xl;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-forest-900/10;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

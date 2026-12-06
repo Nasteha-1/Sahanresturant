@@ -1,0 +1,23 @@
+# Netlify configuration for the Sahan Restaurant frontend.
+# In Netlify: set "Base directory" to "frontend" if deploying this repo,
+# or drop this project into Netlify directly (it auto-detects Vite).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback so React Router deep links work on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

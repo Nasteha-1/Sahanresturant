@@ -1,0 +1,14 @@
+# Netlify config when deploying the whole repo root.
+# Frontend lives in /frontend. Set VITE_API_URL in Site settings.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
