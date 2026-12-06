@@ -33,10 +33,24 @@ const isArrayPayload = (response) => Array.isArray(response?.data?.data);
 const hasData = (response) => Boolean(response?.data?.data);
 const hasOrder = (response) => Boolean(response?.data?.data?.orderNumber);
 
+const hasUser = (response) => Boolean(response?.data?.data?.user);
+
 export const authApi = {
-  register: (payload) => api.post('/auth/register', payload),
-  login: (payload) => api.post('/auth/login', payload),
-  me: () => api.get('/auth/me'),
+  register: withFallback(
+    (payload) => api.post('/auth/register', payload),
+    (payload) => local.register(payload),
+    hasUser
+  ),
+  login: withFallback(
+    (payload) => api.post('/auth/login', payload),
+    (payload) => local.login(payload),
+    hasUser
+  ),
+  me: withFallback(
+    () => api.get('/auth/me'),
+    () => local.me(),
+    hasUser
+  ),
 };
 
 export const foodApi = {

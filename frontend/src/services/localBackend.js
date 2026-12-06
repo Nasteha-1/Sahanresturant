@@ -2,6 +2,7 @@ import seedFoods from '../data/seedFoods.json';
 import seedCategories from '../data/seedCategories.json';
 import seedSettings from '../data/seedSettings.json';
 import { DELIVERY_FEE } from '../utils/constants';
+import { USER_KEY } from './api';
 
 const FOODS = Array.isArray(seedFoods) ? seedFoods : [];
 const CATEGORIES = Array.isArray(seedCategories) ? seedCategories : [];
@@ -9,6 +10,8 @@ const SETTINGS = seedSettings && typeof seedSettings === 'object' ? seedSettings
 
 const ORDERS_KEY = 'sahan_offline_orders';
 const MESSAGES_KEY = 'sahan_offline_messages';
+const ACCOUNTS_KEY = 'sahan_offline_accounts';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const nowISO = () => new Date().toISOString();
 
@@ -269,4 +272,97 @@ export const submitContact = (payload = {}) => {
       data: { id: message.id },
     },
   });
+};
+
+const titleCase = (value) => {
+  const cleaned = String(value || '')
+    .replace(/[._-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return 'Guest';
+  return cleaned.replace(/\b\w/g, (char) => char.toUpperCase());
+};
+
+const session = (user) => ({
+  success: true,
+  message: 'Signed in',
+  data: {
+    user,
+    token: `demo.${user.role.toLowerCase()}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}`,
+  },
+});
+
+export const login = (credentials = {}) => {
+  const email = String(credentials.email || '').trim().toLowerCase();
+  const password = String(credentials.password || '');
+
+  if (!email || !password) {
+    return Promise.reject(fail('Please enter your email and password', 400));
+  }
+  if (!EMAIL_PATTERN.test(email)) {
+    return Promise.reject(fail('Please enter a valid email address', 400));
+  }
+  if (password.length < 6) {
+    return Promise.reject(fail('Password must be at least 6 characters long', 400));
+  }
+
+  const accounts = readList(ACCOUNTS_KEY);
+  const found = accounts.find((account) => String(account.email || '').toLowerCase() === email);
+
+  const user = {
+    id: found?.id || `demo-${Date.now()}`,
+    name: found?.name || titleCase(email.split('@')[0]),
+    email,
+    phone: found?.phone || '',
+    role: 'CUSTOMER',
+    createdAt: found?.createdAt || nowISO(),
+  };
+
+  return Promise.resolve({ data: session(user) });
+};
+
+export const register = (payload = {}) => {
+  const name = String(payload.name || '').trim();
+  const email = String(payload.email || '').trim().toLowerCase();
+  const password = String(payload.password || '');
+
+  if (!name || !email || !password) {
+    return Promise.reject(fail('Please complete all required fields', 400));
+  }
+  if (!EMAIL_PATTERN.test(email)) {
+    return Promise.reject(fail('Please enter a valid email address', 400));
+  }
+  if (password.length < 6) {
+    return Promise.reject(fail('Password must be at least 6 characters long', 400));
+  }
+
+  const accounts = readList(ACCOUNTS_KEY);
+  if (accounts.some((account) => String(account.email || '').toLowerCase() === email)) {
+    return Promise.reject(fail('An account with this email already exists', 409));
+  }
+
+  const user = {
+    id: `demo-${Date.now()}`,
+    name,
+    email,
+    phone: String(payload.phone || ''),
+    role: 'CUSTOMER',
+    createdAt: nowISO(),
+  };
+
+  accounts.push(user);
+  writeList(ACCOUNTS_KEY, accounts);
+
+  return Promise.resolve({ data: session(user) });
+};
+
+export const me = () => {
+  try {
+    const raw = localStorage.getItem(USER_KEY);
+    const user = raw ? JSON.parse(raw) : null;
+    if (!user) return Promise.reject(fail('Not authenticated', 401));
+    return Promise.resolve(ok({ user }));
+  } catch {
+    return Promise.reject(fail('Not authenticated', 401));
+  }
 };
