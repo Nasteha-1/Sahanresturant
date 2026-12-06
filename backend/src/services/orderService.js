@@ -27,7 +27,18 @@ const generateOrderNumber = async () => {
   return `SHN-${datePart}-${Date.now().toString().slice(-6)}`;
 };
 
-const normalizePhone = (phone) => (phone || '').replace(/[^\d+]/g, '');
+const normalizePhone = (phone) => (phone || '').replace(/\D/g, '');
+
+const phonesMatch = (a, b) => {
+  const left = normalizePhone(a);
+  const right = normalizePhone(b);
+  if (!left || !right) return false;
+  if (left === right) return true;
+  if (Math.min(left.length, right.length) >= 7) {
+    return left.endsWith(right) || right.endsWith(left);
+  }
+  return false;
+};
 
 export const createOrder = async (payload, currentUser = null) => {
   // Merge duplicate food ids so a single line per food is stored.
@@ -161,7 +172,6 @@ export const getOrderById = async (id) => {
 };
 
 export const trackOrder = async ({ orderNumber, phone }) => {
-  const normalized = normalizePhone(phone);
   const order = await prisma.order.findFirst({
     where: {
       orderNumber: { equals: orderNumber.trim() },
@@ -171,7 +181,7 @@ export const trackOrder = async ({ orderNumber, phone }) => {
 
   if (!order) throw ApiError.notFound('No order found with that order number');
 
-  if (normalizePhone(order.customerPhone) !== normalized) {
+  if (!phonesMatch(order.customerPhone, phone)) {
     throw ApiError.notFound('Order number and phone number do not match');
   }
 

@@ -43,7 +43,20 @@ const fail = (message, status = 400) => {
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-const normalizePhone = (phone) => String(phone || '').replace(/[^\d+]/g, '');
+const normalizePhone = (phone) => String(phone || '').replace(/\D/g, '');
+
+// Compare phone numbers by digits only, tolerating missing country codes or
+// formatting differences (spaces, dashes, a leading "+", etc.).
+const phonesMatch = (a, b) => {
+  const left = normalizePhone(a);
+  const right = normalizePhone(b);
+  if (!left || !right) return false;
+  if (left === right) return true;
+  if (Math.min(left.length, right.length) >= 7) {
+    return left.endsWith(right) || right.endsWith(left);
+  }
+  return false;
+};
 
 const pad = (value) => String(value).padStart(2, '0');
 
@@ -191,14 +204,14 @@ export const createOrder = (payload = {}) => {
 
 export const trackOrder = (params = {}) => {
   const orderNumber = String(params.orderNumber || '').trim();
-  const phone = normalizePhone(params.phone);
-  if (!orderNumber || !phone) {
+  const phone = String(params.phone || '').trim();
+  if (!orderNumber || !normalizePhone(phone)) {
     return Promise.reject(fail('Please provide your order number and phone number', 400));
   }
   const orders = readList(ORDERS_KEY);
   const order = orders.find((entry) => entry.orderNumber === orderNumber);
   if (!order) return Promise.reject(fail('No order found with that order number', 404));
-  if (normalizePhone(order.customerPhone) !== phone) {
+  if (!phonesMatch(order.customerPhone, phone)) {
     return Promise.reject(fail('Order number and phone number do not match', 404));
   }
   return Promise.resolve(ok(clone(order)));
