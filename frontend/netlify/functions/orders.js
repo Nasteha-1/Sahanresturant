@@ -1,4 +1,4 @@
-import { getStore } from '@netlify/blobs';
+import { connectLambda, getStore } from '@netlify/blobs';
 import foods from '../../src/data/seedFoods.json';
 
 const DELIVERY_FEE = 5;
@@ -107,6 +107,9 @@ export const handler = async (event) => {
   }
 
   try {
+    // Legacy (Lambda-compatible) functions must hydrate the Blobs context from
+    // the invocation event before creating a store.
+    connectLambda(event);
     const store = getStore({ name: STORE_NAME, consistency: 'strong' });
 
     if (event.httpMethod === 'POST' || event.httpMethod === 'PUT') {
