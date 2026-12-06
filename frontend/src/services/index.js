@@ -97,11 +97,25 @@ export const orderApi = {
     (id) => local.getOrder(id),
     hasData
   ),
-  track: withFallback(
-    (params) => api.get('/orders/track', { params }),
-    (params) => local.trackOrder(params),
-    hasOrder
-  ),
+  track: async (params) => {
+    // Prefer the serverless order store, but fall back to orders saved locally
+    // (e.g. placed before server storage existed, or while offline).
+    let remoteError = null;
+    try {
+      const response = await api.get('/orders/track', { params });
+      if (hasOrder(response)) return response;
+    } catch (error) {
+      const notFound = error?.response?.status === 404 && isJsonResponse(error);
+      if (!isBackendUnavailable(error) && !notFound) throw error;
+      remoteError = error;
+    }
+    try {
+      return await local.trackOrder(params);
+    } catch (localError) {
+      if (remoteError?.response?.status === 404) throw remoteError;
+      throw localError;
+    }
+  },
   updateStatus: (id, status) => api.put(`/orders/${id}/status`, { status }),
   cancel: withFallback(
     (id) => api.put(`/orders/${id}/cancel`),
