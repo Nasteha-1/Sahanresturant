@@ -1,5 +1,5 @@
-const { getStore } = require('@netlify/blobs');
-const foods = require('../../src/data/seedFoods.json');
+import { getStore } from '@netlify/blobs';
+import foods from '../../src/data/seedFoods.json';
 
 const DELIVERY_FEE = 5;
 const STORE_NAME = 'sahan-orders';
@@ -101,7 +101,7 @@ const buildOrder = (payload) => {
   };
 };
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: CORS, body: '' };
   }

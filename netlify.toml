@@ -8,22 +8,6 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Serverless order store (Netlify Blobs) so tracking works across browsers/devices.
-[functions]
-  directory = "netlify/functions"
-
-[[redirects]]
-  from = "/api/orders/track"
-  to = "/.netlify/functions/orders"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/orders"
-  to = "/.netlify/functions/orders"
-  status = 200
-  force = true
-
 [[redirects]]
   from = "/*"
   to = "/index.html"
