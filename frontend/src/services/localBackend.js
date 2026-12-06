@@ -202,6 +202,20 @@ export const createOrder = (payload = {}) => {
   return Promise.resolve(ok(clone(order), { message: 'Order placed successfully' }));
 };
 
+// Cache a server-created order locally so the same browser can track it
+// instantly (server blob reads are eventually consistent).
+export const cacheOrder = (order) => {
+  if (!order || !order.orderNumber) return;
+  try {
+    const orders = readList(ORDERS_KEY);
+    if (orders.some((entry) => entry.orderNumber === order.orderNumber)) return;
+    orders.unshift(clone(order));
+    writeList(ORDERS_KEY, orders);
+  } catch {
+    // Ignore storage failures; the server copy remains the source of truth.
+  }
+};
+
 export const trackOrder = (params = {}) => {
   const orderNumber = String(params.orderNumber || '').trim();
   const phone = String(params.phone || '').trim();

@@ -152,7 +152,13 @@ export const handler = async (event) => {
         });
       }
 
-      const order = await store.get(orderNumber, { type: 'json' });
+      let order = await store.get(orderNumber, { type: 'json' });
+      // Blob reads are eventually consistent; retry briefly so an order can be
+      // tracked right after it is placed (even from another device).
+      for (let attempt = 0; !order && attempt < 3; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+        order = await store.get(orderNumber, { type: 'json' });
+      }
       if (!order) {
         return json(404, { success: false, message: 'No order found with that order number' });
       }
@@ -173,7 +179,7 @@ export const handler = async (event) => {
     return {
       statusCode: 500,
       headers: { 'Content-Type': 'text/plain', ...CORS },
-      body: 'order service unavailable: ' + (error && error.message ? error.message : String(error)),
+      body: 'order service unavailable',
     };
   }
 };

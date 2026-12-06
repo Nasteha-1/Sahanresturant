@@ -82,11 +82,20 @@ export const categoryApi = {
 };
 
 export const orderApi = {
-  create: withFallback(
-    (payload) => api.post('/orders', payload),
-    (payload) => local.createOrder(payload),
-    hasOrder
-  ),
+  create: async (payload) => {
+    // Prefer the serverless order store; cache the result locally so tracking
+    // works immediately in this browser even before it propagates.
+    try {
+      const response = await api.post('/orders', payload);
+      if (hasOrder(response)) {
+        local.cacheOrder(response.data.data);
+        return response;
+      }
+    } catch (error) {
+      if (!isBackendUnavailable(error)) throw error;
+    }
+    return local.createOrder(payload);
+  },
   list: withFallback(
     (params) => api.get('/orders', { params }),
     (params) => local.listOrders(params),
