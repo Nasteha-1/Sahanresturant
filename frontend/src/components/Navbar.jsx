@@ -196,9 +196,11 @@ const Navbar = () => {
             </button>
           </div>
         </nav>
+      </header>
 
-        {/* Mobile drawer */}
-        {mobileOpen && (
+      {/* Mobile drawer — kept outside <header> because the header's backdrop-filter
+          would otherwise become the containing block and collapse this fixed panel. */}
+      {mobileOpen && (
           <div className="fixed inset-x-0 top-[var(--nav-offset,80px)] bottom-0 z-40 animate-fade-in bg-cream-50 lg:hidden">
             <div className="container-app flex flex-col gap-1 py-6">
               {NAV_LINKS.map((link) => (
@@ -248,8 +250,7 @@ const Navbar = () => {
               </div>
             </div>
           </div>
-        )}
-      </header>
+      )}
     </>
   );
 };

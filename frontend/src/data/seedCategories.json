@@ -1,0 +1,93 @@
+[
+    {
+        "id":  "cmxa9yctm0004fkiddbhgr6me",
+        "name":  "Breakfast",
+        "slug":  "breakfast",
+        "description":  "Start your morning with our freshly prepared breakfast plates.",
+        "imageUrl":  "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  1,
+        "createdAt":  "2026-12-05T10:33:28.427Z",
+        "updatedAt":  "2026-12-05T10:33:28.427Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9yctx0005fkidpl9rp4cl",
+        "name":  "Lunch",
+        "slug":  "lunch",
+        "description":  "Hearty midday meals crafted with fresh, local ingredients.",
+        "imageUrl":  "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  2,
+        "createdAt":  "2026-12-05T10:33:28.437Z",
+        "updatedAt":  "2026-12-05T10:33:28.437Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9ycu70006fkidkfchdkc9",
+        "name":  "Dinner",
+        "slug":  "dinner",
+        "description":  "Elegant evening dining with rich flavours and generous portions.",
+        "imageUrl":  "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  3,
+        "createdAt":  "2026-12-05T10:33:28.447Z",
+        "updatedAt":  "2026-12-05T10:33:28.447Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9ycuf0007fkidafp138ui",
+        "name":  "Traditional Somali Food",
+        "slug":  "traditional-somali-food",
+        "description":  "Authentic Somali recipes passed down through generations.",
+        "imageUrl":  "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  4,
+        "createdAt":  "2026-12-05T10:33:28.456Z",
+        "updatedAt":  "2026-12-05T10:33:28.456Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9ycuv0008fkidobf8plx6",
+        "name":  "Fast Food",
+        "slug":  "fast-food",
+        "description":  "Crowd favourites served hot and fast.",
+        "imageUrl":  "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  5,
+        "createdAt":  "2026-12-05T10:33:28.472Z",
+        "updatedAt":  "2026-12-05T10:33:28.472Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9ycva0009fkidnbf832c4",
+        "name":  "Desserts",
+        "slug":  "desserts",
+        "description":  "Sweet finishes made in-house every day.",
+        "imageUrl":  "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  6,
+        "createdAt":  "2026-12-05T10:33:28.486Z",
+        "updatedAt":  "2026-12-05T10:33:28.486Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    },
+    {
+        "id":  "cmxa9ycvt000afkidti69lf68",
+        "name":  "Drinks",
+        "slug":  "drinks",
+        "description":  "Fresh juices, smoothies, coffee and traditional teas.",
+        "imageUrl":  "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format\u0026fit=crop\u0026w=1200\u0026q=80",
+        "sortOrder":  7,
+        "createdAt":  "2026-12-05T10:33:28.505Z",
+        "updatedAt":  "2026-12-05T10:33:28.505Z",
+        "_count":  {
+                       "foods":  4
+                   }
+    }
+]

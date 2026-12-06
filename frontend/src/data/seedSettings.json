@@ -1,0 +1,16 @@
+{
+    "id":  "settings",
+    "name":  "Sahan Restaurant",
+    "tagline":  "Taste the Difference.",
+    "logoUrl":  null,
+    "phone":  "615048051",
+    "email":  "hello@sahanrestaurant.com",
+    "whatsapp":  "615048051",
+    "address":  "Barmuudo, Bakaaro, Mogadishu, Somalia.",
+    "openingHours":  "Open 24 Hours",
+    "facebook":  "https://facebook.com",
+    "instagram":  "https://instagram.com",
+    "twitter":  "https://twitter.com",
+    "createdAt":  "2026-12-05T10:33:28.939Z",
+    "updatedAt":  "2026-12-06T08:46:14.180Z"
+}

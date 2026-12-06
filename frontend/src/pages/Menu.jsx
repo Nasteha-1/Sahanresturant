@@ -52,7 +52,13 @@ const Menu = () => {
     foodApi
       .list(params)
       .then((res) => {
-        if (active) setFoods(asArray(res.data?.data));
+        if (!active) return;
+        const data = res.data?.data;
+        if (!Array.isArray(data)) {
+          setError('We could not load the menu. Please check your connection and try again.');
+          return;
+        }
+        setFoods(data);
       })
       .catch(() => {
         if (active) setError('We could not load the menu. Please check your connection and try again.');

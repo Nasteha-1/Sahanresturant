@@ -1,4 +1,37 @@
 import api from './api';
+import * as local from './localBackend';
+
+// A deployed static build (e.g. Netlify) has no API server, so requests to
+// `/api/*` are answered with the SPA `index.html` (HTTP 200, text/html) or fail
+// with a network error. In those cases we transparently fall back to bundled
+// seed data (reads) and localStorage (orders/contact) so the public site keeps
+// working. When a real backend answers with JSON, its response is always used.
+const isJsonResponse = (error) => {
+  const contentType = error?.response?.headers?.['content-type'] || '';
+  return String(contentType).includes('application/json');
+};
+
+const isBackendUnavailable = (error) => {
+  if (!error) return false;
+  // No response (network error / timeout) or a response that did not come from
+  // our JSON API (static host HTML, 405 from a static file, gateway errors).
+  if (!error.response) return true;
+  return !isJsonResponse(error);
+};
+
+const withFallback = (remoteCall, localCall, isValid = () => true) => async (...args) => {
+  try {
+    const response = await remoteCall(...args);
+    return isValid(response) ? response : localCall(...args);
+  } catch (error) {
+    if (isBackendUnavailable(error)) return localCall(...args);
+    throw error;
+  }
+};
+
+const isArrayPayload = (response) => Array.isArray(response?.data?.data);
+const hasData = (response) => Boolean(response?.data?.data);
+const hasOrder = (response) => Boolean(response?.data?.data?.orderNumber);
 
 export const authApi = {
   register: (payload) => api.post('/auth/register', payload),
@@ -7,8 +40,16 @@ export const authApi = {
 };
 
 export const foodApi = {
-  list: (params) => api.get('/foods', { params }),
-  get: (id) => api.get(`/foods/${id}`),
+  list: withFallback(
+    (params) => api.get('/foods', { params }),
+    (params) => local.listFoods(params),
+    isArrayPayload
+  ),
+  get: withFallback(
+    (id) => api.get(`/foods/${id}`),
+    (id) => local.getFood(id),
+    hasData
+  ),
   create: (payload) => api.post('/foods', payload),
   update: (id, payload) => api.put(`/foods/${id}`, payload),
   setAvailability: (id, available) => api.patch(`/foods/${id}/availability`, { available }),
@@ -16,20 +57,48 @@ export const foodApi = {
 };
 
 export const categoryApi = {
-  list: () => api.get('/categories'),
+  list: withFallback(
+    () => api.get('/categories'),
+    () => local.listCategories(),
+    isArrayPayload
+  ),
   create: (payload) => api.post('/categories', payload),
   update: (id, payload) => api.put(`/categories/${id}`, payload),
   remove: (id) => api.delete(`/categories/${id}`),
 };
 
 export const orderApi = {
-  create: (payload) => api.post('/orders', payload),
-  list: (params) => api.get('/orders', { params }),
-  get: (id) => api.get(`/orders/${id}`),
-  track: (params) => api.get('/orders/track', { params }),
+  create: withFallback(
+    (payload) => api.post('/orders', payload),
+    (payload) => local.createOrder(payload),
+    hasOrder
+  ),
+  list: withFallback(
+    (params) => api.get('/orders', { params }),
+    (params) => local.listOrders(params),
+    isArrayPayload
+  ),
+  get: withFallback(
+    (id) => api.get(`/orders/${id}`),
+    (id) => local.getOrder(id),
+    hasData
+  ),
+  track: withFallback(
+    (params) => api.get('/orders/track', { params }),
+    (params) => local.trackOrder(params),
+    hasOrder
+  ),
   updateStatus: (id, status) => api.put(`/orders/${id}/status`, { status }),
-  cancel: (id) => api.put(`/orders/${id}/cancel`),
-  myOrders: () => api.get('/orders/my'),
+  cancel: withFallback(
+    (id) => api.put(`/orders/${id}/cancel`),
+    (id) => local.cancelOrder(id),
+    hasOrder
+  ),
+  myOrders: withFallback(
+    () => api.get('/orders/my'),
+    () => local.myOrders(),
+    isArrayPayload
+  ),
 };
 
 export const customerApi = {
@@ -43,13 +112,21 @@ export const dashboardApi = {
 };
 
 export const contactApi = {
-  submit: (payload) => api.post('/contact', payload),
+  submit: withFallback(
+    (payload) => api.post('/contact', payload),
+    (payload) => local.submitContact(payload),
+    (response) => Boolean(response?.data?.success)
+  ),
   list: (params) => api.get('/contact', { params }),
   markRead: (id) => api.patch(`/contact/${id}/read`),
 };
 
 export const settingsApi = {
-  get: () => api.get('/settings'),
+  get: withFallback(
+    () => api.get('/settings'),
+    () => local.getSettings(),
+    hasData
+  ),
   update: (payload) => api.put('/settings', payload),
 };
 
